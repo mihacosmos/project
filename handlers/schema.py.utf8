@@ -1,0 +1,12 @@
+from aiogram import Router, types
+from aiogram.filters import Command
+from services.formatter import get_schema
+
+router = Router()
+
+@router.message(Command("schema"))
+async def schema_cmd(message: types.Message):
+    text = message.text or ""
+    parts = text.split(maxsplit=2)
+    if len(parts) != 3:
+        await message.answer("вќ— Р

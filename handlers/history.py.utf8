@@ -1,0 +1,19 @@
+from aiogram import Router, types
+from aiogram.filters import Command
+from services.database import (
+    get_history_grouped,
+    get_history_by_key,
+    get_all_users,
+    get_user_keys,
+)
+from services.utils import send_long_message, escape_html   # рџ‘€ РґРѕР±Р°РІРёР»Рё escape_html
+
+router = Router()
+
+# вљ™пёЏ РќР°СЃС‚СЂРѕР№РєРё Р°РґРјРёРЅРёСЃС‚СЂР°С‚РѕСЂР°
+ADMIN_ID = 852639060                 # С‚РІРѕР№ Telegram ID
+ADMIN_PASSWORD = "Mahiko2289"        # РїР°СЂРѕР»СЊ РґР»СЏ СЌРєСЃРїРѕСЂС‚Р° Р±Р°Р·С‹
+DB_ARCHIVE_PATH = "history.db"       # РїСѓС‚СЊ Рє С„Р°Р№Р»Сѓ Р±Р°Р·С‹/Р°СЂС…РёРІСѓ РґР»СЏ СЌРєСЃРїРѕСЂС‚Р°
+
+# -------------------------------
+# Р
